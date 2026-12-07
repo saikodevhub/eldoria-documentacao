@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#102b26">
+<title>Manual da Staff | Eldoria RP</title>
+<style>
+:root{--bg:#0c1716;--panel:#122522;--panel2:#18332d;--gold:#d6b76d;--gold2:#f0d99b;--text:#e9eee9;--muted:#a9b8ae;--line:#29443b;--green:#1a806c;--sidebar:280px}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:28px}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.7 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--gold2);text-decoration:none}a:hover{text-decoration:underline}
+.sidebar{position:fixed;inset:0 auto 0 0;width:var(--sidebar);background:#0e201d;border-right:1px solid var(--line);padding:26px 18px;overflow:auto;z-index:5}
+.brand{padding:8px 10px 24px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.brand img{display:block;width:100%;max-height:95px;object-fit:contain;object-position:left center}
+.brand small{display:block;color:var(--gold);letter-spacing:.18em;text-transform:uppercase;font-size:10px;margin-top:13px}
+.nav-label{color:#71877c;font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding:12px 10px 6px}
+nav a{display:block;color:#bdcbc2;padding:8px 10px;border-radius:8px;font-size:13px;margin:2px 0}
+nav a:hover,nav a.active{background:#1a3830;color:var(--gold2);text-decoration:none}
+main{margin-left:var(--sidebar);max-width:1120px;padding:48px 6vw 90px}
+.hero{padding:42px 44px;border:1px solid #315346;border-radius:18px;background:radial-gradient(ellipse at 90% 0%,#245044 0,transparent 46%),linear-gradient(135deg,#142e28,#101c1a);position:relative;overflow:hidden}
+.eyebrow{color:var(--gold);letter-spacing:.2em;text-transform:uppercase;font-size:11px;font-weight:700}
+h1{font-family:Georgia,serif;font-size:clamp(36px,5vw,58px);line-height:1.05;margin:15px 0;color:#f5e8c4;font-weight:500}
+.hero p{max-width:650px;color:#c5d2c9;font-size:16px}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.pill{border:1px solid #456457;border-radius:30px;padding:5px 12px;color:#d9e4dc;font-size:11px}
+.notice{margin-top:24px;padding:15px 18px;border-left:3px solid var(--gold);background:#172b26;border-radius:0 10px 10px 0;color:#d7e0d9}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:24px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.card b{display:block;color:var(--gold2);font-family:Georgia,serif;font-size:18px;margin-bottom:5px}
+.card span{font-size:13px;color:var(--muted)}
+section{margin-top:58px}
+h2{font-family:Georgia,serif;font-size:30px;font-weight:500;color:#f0dfb6;margin:0 0 14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+h3{font-size:17px;color:var(--gold2);margin:28px 0 8px}
+p{color:#c6d2ca}ul,ol{color:#c6d2ca;padding-left:22px}li{margin:6px 0}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.role{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.role h3{margin:0 0 8px}.role p{font-size:13px;margin:0 0 8px}
+.org{display:grid;gap:10px;max-width:780px;margin:24px auto}
+.orgbox{padding:15px 18px;text-align:center;border:1px solid #426354;border-radius:10px;background:#142a25}
+.orgbox strong{display:block;color:var(--gold2);font-family:Georgia,serif;font-size:18px}
+.orgbox small{color:var(--muted)}
+.orgrow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.orgrow .orgbox{background:#18352e}
+table{width:100%;border-collapse:collapse;margin:18px 0;background:var(--panel);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);font-size:13px}
+th{color:var(--gold2);background:#1a342d}td{color:#c6d2ca}
+.callout{padding:18px;border:1px solid #765f32;background:#2a261b;border-radius:10px;margin:18px 0}
+.callout strong{color:var(--gold2)}
+footer{border-top:1px solid var(--line);margin-top:70px;padding-top:22px;color:#82958a;font-size:12px}
+#menu{display:none}
+@media(max-width:850px){.sidebar{transform:translateX(-100%);transition:.25s;width:270px}.sidebar.open{transform:translateX(0)}main{margin:0;padding:76px 20px 60px}#menu{display:block;position:fixed;top:14px;left:14px;z-index:8;background:#1b3a31;color:var(--gold2);border:1px solid var(--line);padding:9px 13px;border-radius:8px}.cards,.grid2{grid-template-columns:1fr}.orgrow{grid-template-columns:1fr}.hero{padding:28px 22px}}
+</style>
+</head>
+<body>
+<button id="menu" aria-label="Abrir navegação">☰ Menu</button>
+<aside class="sidebar" id="sidebar">
+ <div class="brand"><img src="assets/eldoria-logo.png" alt="Eldoria"><small>Manual oficial da equipe</small></div>
+ <nav>
+  <div class="nav-label">Visão geral</div>
+  <a href="#inicio">Apresentação</a><a href="#principios">Princípios fundamentais</a><a href="#estrutura">Estrutura organizacional</a><a href="#organograma">Organograma</a>
+  <div class="nav-label">Diretrizes internas</div>
+  <a href="#comunicacao">Comunicação e hierarquia</a><a href="#conduta">Conduta profissional</a><a href="#panelinhas">Proibição de panelinhas</a>
+  <div class="nav-label">Gestão e desenvolvimento</div>
+  <a href="#gestao">Acompanhamento e gestão</a><a href="#desenvolvimento">Capacitação</a><a href="#recrutamento">Recrutamento e progressão</a><a href="#disciplina">Medidas disciplinares</a><a href="#final">Disposições finais</a>
+ </nav>
+</aside>
+<main>
+<header class="hero" id="inicio">
+ <div class="eyebrow">Eldoria Roleplay · Diretrizes internas</div>
+ <h1>Manual da<br>Equipe</h1>
+ <p>Gestão, organização e desenvolvimento da Staff. Um guia para fortalecer a colaboração, a responsabilidade e a experiência de toda a comunidade.</p>
+ <div class="meta"><span class="pill">Documento institucional</span><span class="pill">Proposta · Versão 1.0</span><span class="pill">Dezembro de 2026</span></div>
+</header>
+<div class="notice"><b>Propósito:</b> construir uma equipe organizada, acolhedora e responsável, na qual cada integrante compreenda seu papel, saiba a quem recorrer e tenha espaço para contribuir e evoluir.</div>
+<div class="cards">
+ <div class="card"><b>Organização</b><span>Responsabilidades claras e comunicação entre setores.</span></div>
+ <div class="card"><b>Imparcialidade</b><span>Decisões justas, sem favorecimentos ou perseguições.</span></div>
+ <div class="card"><b>Desenvolvimento</b><span>Integração, capacitação e reconhecimento de pessoas.</span></div>
+</div>
+
+<section id="principios"><h2>01. Princípios fundamentais</h2><p>Todos os integrantes devem orientar suas atitudes pelos seguintes princípios:</p>
+<ul><li><b>Respeito:</b> tratar todos com educação, independentemente do cargo ou tempo de equipe.</li><li><b>Comprometimento:</b> cumprir responsabilidades e prazos estabelecidos.</li><li><b>Imparcialidade:</b> não favorecer amigos, conhecidos ou grupos específicos.</li><li><b>Transparência:</b> manter comunicação clara sobre decisões e problemas.</li><li><b>Colaboração:</b> trabalhar em conjunto, respeitando as particularidades de cada setor.</li><li><b>Responsabilidade:</b> reconhecer erros, aceitar orientações e buscar melhorias.</li><li><b>Profissionalismo:</b> separar questões pessoais das responsabilidades na equipe.</li></ul></section>
+
+<section id="estrutura"><h2>02. Estrutura organizacional</h2><p>A Staff funciona por níveis de gestão, liderança, supervisão e execução. Cada função possui atribuições específicas, mas todos compartilham a responsabilidade pelo bom funcionamento da comunidade.</p>
+<h3>Gerência e responsáveis pela administração</h3><div class="grid2">
+<div class="role"><h3>@Morgan</h3><p><b>Desenvolvimento técnico, DEV e Lore</b></p><p>Responsável pelo desenvolvimento técnico, pela área DEV e pela construção da lore de Eldoria, incluindo as decisões referentes aos rumos do servidor.</p></div>
+<div class="role"><h3>@Ale</h3><p><b>Administração geral e liderança da Staff</b></p><p>Responsável pela administração geral, coordenação das equipes, liderança da Staff e organização interna do projeto.</p></div>
+<div class="role"><h3>@POBREMA</h3><p><b>Administração da Staff · Em treinamento</b></p><p>Em treinamento, é responsável por auxiliar na administração da Staff, atuando em conjunto com a Gerência e apoiando a coordenação das equipes e a organização interna.</p></div>
+<div class="role"><h3>Administração</h3><p>Atua na gestão geral, nas decisões administrativas e em situações de maior complexidade.</p><ul><li>Mediar conflitos importantes.</li><li>Avaliar situações envolvendo a Staff.</li><li>Intervir quando necessário, respeitando as atribuições dos setores.</li></ul></div>
+</div>
+<h3>Lideranças e coordenações</h3><div class="grid2">
+<div class="role"><h3>Interpretação (RP)</h3><p>Orienta intérpretes, acompanha a qualidade das interpretações e auxilia em situações narrativas.</p></div>
+<div class="role"><h3>Lore</h3><p>Desenvolve a história de Eldoria, mantém registros e garante consistência narrativa.</p></div>
+<div class="role"><h3>Desenvolvimento (Devs)</h3><p>Desenvolve e mantém sistemas, corrige problemas técnicos e organiza prioridades.</p></div>
+<div class="role"><h3>Texture</h3><p>Cuida dos recursos visuais, texturas, modelos e identidade visual do servidor.</p></div>
+</div>
+<h3>Supervisão e atendimento</h3><div class="grid2">
+<div class="role"><h3>Senior Moderators</h3><p>Supervisionam a moderação, orientam moderadores, auxiliam em casos complexos e comunicam problemas recorrentes.</p></div>
+<div class="role"><h3>Moderadores</h3><p>Atuam no Discord e Minecraft, orientam jogadores, acompanham denúncias e aplicam as regras com imparcialidade.</p></div>
+<div class="role"><h3>Suporte</h3><p>Atende tickets, resolve solicitações dentro de sua competência e encaminha casos aos setores responsáveis.</p></div>
+</div>
+<h3>Responsabilidades gerais das lideranças</h3><ul><li>Distribuir tarefas de maneira equilibrada.</li><li>Acompanhar prazos e entregas.</li><li>Manter comunicação com a Gerência.</li><li>Orientar novos integrantes.</li><li>Identificar dificuldades e propor melhorias.</li><li>Comunicar ausências que afetem o funcionamento do setor.</li></ul>
+</section>
+
+<section id="organograma"><h2>03. Organograma de referência</h2><p>Representação simplificada da estrutura proposta. A comunicação entre áreas deve permanecer colaborativa e não depender exclusivamente de uma cadeia rígida.</p>
+<div class="org"><div class="orgbox"><strong>ADMINISTRAÇÃO</strong><small>Gestão geral e decisões administrativas</small></div><div class="orgbox"><strong>GERÊNCIA</strong><small>Coordenação estratégica</small></div><div class="orgrow"><div class="orgbox"><strong>Staff</strong><small>Organização e RH</small></div><div class="orgbox"><strong>Lore e Dev</strong><small>Narrativa e desenvolvimento</small></div><div class="orgbox"><strong>Administrativo</strong><small>Gestão e financeiro</small></div></div><div class="orgbox"><strong>LIDERANÇAS E COORDENAÇÕES</strong><small>Interpretação · Lore · Dev · Texture</small></div><div class="orgbox"><strong>SENIOR MODERATORS</strong><small>Supervisão e orientação da moderação</small></div><div class="orgrow"><div class="orgbox"><strong>MODERADORES</strong><small>Discord e Minecraft</small></div><div class="orgbox"><strong>SUPORTE</strong><small>Tickets e atendimento</small></div></div></div>
+</section>
+
+<section id="comunicacao"><h2>04. Comunicação e hierarquia</h2><p>A comunicação interna deve seguir uma linha organizada, evitando decisões isoladas e informações desencontradas.</p><ol><li>Problemas internos devem ser apresentados inicialmente à liderança do setor.</li><li>Questões que ultrapassem a autoridade da liderança devem ser encaminhadas à Gerência.</li><li>Casos graves ou conflitos de interesse poderão ser encaminhados diretamente à Administração ou ao RH.</li><li>Decisões que afetem outros setores devem ser comunicadas aos responsáveis envolvidos.</li><li>Nenhum integrante deve usar seu cargo para intimidar, constranger ou desautorizar outros membros.</li></ol><div class="notice">A hierarquia existe para organizar o trabalho, não para estabelecer superioridade pessoal.</div></section>
+
+<section id="conduta"><h2>05. Conduta profissional</h2><p>Todos os membros devem manter postura compatível com a responsabilidade de representar o Eldoria RP.</p><ul><li>Abuso de autoridade.</li><li>Favorecimento de amigos ou conhecidos.</li><li>Exposição desnecessária de conflitos internos.</li><li>Desrespeito entre integrantes.</li><li>Uso do cargo para benefício pessoal.</li><li>Divulgação indevida de informações internas.</li><li>Retaliação contra membros que apresentem críticas ou denúncias.</li><li>Omissão deliberada diante de problemas relevantes.</li></ul></section>
+
+<section id="panelinhas"><h2>06. Proibição de panelinhas na Staff</h2>
+<div class="callout"><strong>Diretriz central</strong><p>Não serão toleradas divisões em grupos fechados, popularmente conhecidos como “panelinhas”, que prejudiquem a integração, a imparcialidade ou o funcionamento da equipe.</p></div>
+<p>A Staff deve funcionar como uma única equipe, independentemente de cargos, amizades ou afinidades pessoais.</p>
+<h3>São condutas incompatíveis com esta diretriz:</h3><ul><li>Formar grupos que excluam deliberadamente outros integrantes.</li><li>Isolar membros por antipatia pessoal.</li><li>Combinar decisões para favorecer amigos ou prejudicar integrantes.</li><li>Reter informações importantes para beneficiar um grupo.</li><li>Desqualificar, perseguir ou boicotar membros por questões pessoais.</li><li>Criar ambientes hostis ou divisões entre setores.</li></ul>
+<p>Questões pessoais devem ser resolvidas entre os envolvidos, fora do ambiente de trabalho, desde que não envolvam assédio, ameaças, perseguição ou outras situações que exijam intervenção da gestão.</p>
+<p>Amizades dentro da Staff não são proibidas. O problema ocorre quando essas relações interferem nas responsabilidades, decisões e no tratamento dos demais integrantes.</p>
+<h3>Tratamento de ocorrências</h3><ol><li>Analisar os fatos e reunir informações.</li><li>Ouvir os envolvidos individualmente.</li><li>Identificar os impactos sobre a equipe.</li><li>Determinar medidas corretivas e acompanhar sua aplicação.</li><li>Aplicar sanções proporcionais à gravidade e à reincidência.</li></ol>
+<p>Casos comprovados de perseguição, exclusão deliberada ou sabotagem poderão resultar em afastamento da função e, em situações graves ou reincidentes, desligamento permanente da Staff.</p><p>Nenhum integrante estará acima desta diretriz, independentemente de cargo ou tempo de permanência.</p></section>
+
+<section id="gestao"><h2>07. Padrões de gestão e acompanhamento</h2><p>A gestão deve estabelecer práticas para acompanhar os setores e identificar necessidades de melhoria.</p><ul><li>Verificação periódica das atividades.</li><li>Avaliação do cumprimento de tarefas.</li><li>Identificação de dificuldades operacionais.</li><li>Acompanhamento da comunicação entre integrantes.</li><li>Revisão de metas e prioridades.</li></ul><h3>Reuniões internas</h3><ul><li>Reuniões periódicas entre Gerência e lideranças.</li><li>Reuniões específicas por setor.</li><li>Reuniões extraordinárias em situações importantes.</li><li>Alinhamentos gerais em caso de mudanças nas diretrizes.</li></ul><p>As reuniões devem possuir pautas definidas e, sempre que necessário, registros das decisões tomadas.</p></section>
+
+<section id="desenvolvimento"><h2>08. Desenvolvimento e capacitação</h2><p>O Eldoria deve incentivar o crescimento dos integrantes, oferecendo oportunidades de aprendizado e evolução.</p><ul><li>Integração orientada para novos membros.</li><li>Treinamentos sobre regras e procedimentos.</li><li>Capacitação de moderadores e suporte.</li><li>Orientações para desenvolvimento de liderança.</li><li>Compartilhamento de conhecimentos entre setores.</li><li>Avaliações construtivas de desempenho.</li><li>Reconhecimento de boas contribuições.</li></ul><div class="notice">O objetivo é formar uma equipe preparada, não apenas preencher cargos.</div></section>
+
+<section id="recrutamento"><h2>09. Recrutamento, promoção e desligamento</h2><h3>Recrutamento</h3><ul><li>Avaliar comportamento, responsabilidade e disponibilidade.</li><li>Considerar habilidades compatíveis com a função.</li><li>Realizar entrevistas quando necessário.</li><li>Oferecer período de adaptação e acompanhamento.</li></ul><h3>Promoções</h3><ul><li>Considerar mérito, comprometimento e capacidade.</li><li>Avaliar postura e histórico do integrante.</li><li>Observar capacidade de trabalhar em equipe.</li><li>Não utilizar amizades como critério de promoção.</li></ul><h3>Desligamentos</h3><ul><li>Devem possuir justificativa administrativa.</li><li>Devem considerar gravidade dos fatos e histórico do integrante.</li><li>Sempre que possível, devem ser precedidos de orientação ou advertência.</li><li>Casos graves poderão justificar desligamento imediato, mediante avaliação da gestão.</li></ul></section>
+
+<section id="disciplina"><h2>10. Medidas disciplinares</h2><p>As medidas disciplinares devem ser aplicadas com imparcialidade e proporcionalidade.</p>
+<table><thead><tr><th>Medida</th><th>Aplicação sugerida</th></tr></thead><tbody><tr><td>Orientação verbal</td><td>Falhas pontuais e de menor gravidade.</td></tr><tr><td>Advertência formal</td><td>Reincidências ou descumprimentos relevantes.</td></tr><tr><td>Suspensão</td><td>Situações que comprometam o funcionamento da equipe.</td></tr><tr><td>Afastamento da função</td><td>Quando necessário para preservar a equipe ou apurar ocorrência.</td></tr><tr><td>Desligamento</td><td>Condutas graves, reincidências ou quebra de confiança incompatível com a permanência.</td></tr></tbody></table>
+<p>Toda medida deverá ser justificada e registrada. Os envolvidos deverão ter oportunidade de apresentar sua versão dos fatos.</p></section>
+
+<section id="final"><h2>11. Responsabilidade coletiva e disposições finais</h2><p>O funcionamento do Eldoria RP não depende exclusivamente da Gerência ou da Administração. Cada integrante contribui diretamente para a qualidade da comunidade e para o ambiente interno da equipe.</p><ul><li>Lideranças devem liderar pelo exemplo.</li><li>Moderadores devem agir com imparcialidade.</li><li>O Suporte deve atender com responsabilidade.</li><li>A Gerência deve organizar e orientar.</li><li>A Administração deve garantir o cumprimento das diretrizes.</li></ul><p>Este manual serve como referência para todos os integrantes da Staff. As diretrizes poderão ser revisadas conforme as necessidades da comunidade, mediante avaliação e aprovação da gestão responsável.</p><div class="callout"><strong>ELDORIA RP — Uma equipe, um propósito, uma comunidade.</strong></div></section>
+<footer>ELDORIA RP · Manual de Equipe, Gestão e Desenvolvimento · Proposta institucional — Versão 1.0</footer>
+</main>
+<script>
+const menu=document.getElementById('menu'),side=document.getElementById('sidebar');
+menu.addEventListener('click',()=>side.classList.toggle('open'));
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',()=>side.classList.remove('open')));
+const links=[...document.querySelectorAll('nav a')];
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id));}}),{rootMargin:'-20% 0px -70% 0px'});
+document.querySelectorAll('main section, #inicio').forEach(s=>observer.observe(s));
+</script>
+</body></html>
